@@ -1,0 +1,15 @@
+/* The cat's art. To swap it, replace the three images here, and if the new ones have another size or file type,
+   change this file to match. Nothing else on the page needs to change. See README.md at the root of docs. */
+
+:root {
+  /* Width / height of the images. */
+  --cat-ratio: 64 / 48;
+  /* How far down the image the mouth is: the speech bubble points there. */
+  --cat-mouth-y: 0.65;
+  /* How much of the cat shows, from the ears down, while it waits: enough to see its eyes. */
+  --cat-waiting: 0.6;
+}
+
+.cat-listening { background-image: url("cat-listening.svg"); }
+.cat-happy { background-image: url("cat-happy.svg"); }
+.cat-puzzled { background-image: url("cat-puzzled.svg"); }

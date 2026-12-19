@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>ComposeCat: a Compose key for Windows and macOS</title>
+  <meta name="description" content="Tap one key, then type ' e for é, o c for © or < 3 for ♥. ComposeCat brings the Linux Compose key to Windows and macOS, with a cat.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffc4cc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#5b2f3d" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ComposeCat: a Compose key for Windows and macOS">
+  <meta property="og:description" content="Tap one key, then type ' e for é, o c for © or < 3 for ♥. With a cat.">
+  <meta property="og:url" content="https://askmeifimacat.github.io/compose-cat-releases/">
+  <meta property="og:image" content="https://askmeifimacat.github.io/compose-cat-releases/assets/icon.png">
+  <meta property="og:image:alt" content="The head of an orange cat">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/cat/cat.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+  <script src="downloads.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="36" height="36">ComposeCat</a>
+    <nav aria-label="On this page">
+      <a href="#sequences">Sequences</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="pitch">
+        <h1 id="title">Teach your keyboard to type é, © and <span class="nowrap">♥&#xFE0E;</span></h1>
+        <p class="lede">ComposeCat adds a Compose key to Windows and macOS. Tap it, type two or three keys that look like the character you want, and a small cat shows you what you get.</p>
+        <p><a class="button" id="main-download" href="#download">See the downloads</a></p>
+      </div>
+
+      <div class="stage" id="stage" aria-hidden="true">
+        <p class="bubble"></p>
+        <div class="peek"><div class="cat"><span class="cat-listening"></span><span class="cat-happy"></span><span class="cat-puzzled"></span></div></div>
+      </div>
+
+      <div class="deck" role="group" aria-labelledby="try">
+        <div class="deck-top">
+          <h2 id="try">Finish the word</h2>
+          <p id="hint"><span id="task">Tap <b>Compose</b>, then <kbd aria-label="apostrophe">'</kbd> and <kbd>e</kbd>.</span><span class="with-keyboard"> On your own keyboard, click the text and tap <b data-compose-key>Right Ctrl</b> instead.</span></p>
+        </div>
+        <input id="text" type="text" value="caf" aria-label="Text to try the Compose key in" aria-describedby="hint" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="keys-grid" id="keys" role="toolbar" aria-label="Demo keyboard">
+          <button type="button" class="key compose" id="compose" aria-pressed="false">Compose</button>
+          <button type="button" class="key" data-key="'" aria-label="apostrophe">'</button>
+          <button type="button" class="key" data-key="&quot;" aria-label="double quote">&quot;</button>
+          <button type="button" class="key" data-key="`" aria-label="backtick">`</button>
+          <button type="button" class="key" data-key="^" aria-label="caret">^</button>
+          <button type="button" class="key" data-key="~" aria-label="tilde">~</button>
+          <button type="button" class="key" data-key="," aria-label="comma">,</button>
+          <button type="button" class="key" data-key="." aria-label="period">.</button>
+          <button type="button" class="key" data-key="-" aria-label="hyphen">-</button>
+          <button type="button" class="key" data-key=":" aria-label="colon">:</button>
+          <button type="button" class="key" data-key=")" aria-label="closing parenthesis">)</button>
+          <button type="button" class="key" data-key="&lt;" aria-label="less than">&lt;</button>
+          <button type="button" class="key" data-key="&gt;" aria-label="greater than">&gt;</button>
+          <button type="button" class="key" data-key="=" aria-label="equals">=</button>
+          <button type="button" class="key" data-key="/" aria-label="slash">/</button>
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key" data-key="a">a</button>
+          <button type="button" class="key" data-key="c">c</button>
+          <button type="button" class="key" data-key="e">e</button>
+          <button type="button" class="key" data-key="i">i</button>
+          <button type="button" class="key" data-key="m">m</button>
+          <button type="button" class="key" data-key="n">n</button>
+          <button type="button" class="key" data-key="o">o</button>
+          <button type="button" class="key" data-key="r">r</button>
+          <button type="button" class="key" data-key="s">s</button>
+          <button type="button" class="key" data-key="t">t</button>
+          <button type="button" class="key" data-key="u">u</button>
+          <button type="button" class="key" data-key="x">x</button>
+          <button type="button" class="key" id="backspace" aria-label="Backspace">⌫</button>
+        </div>
+        <div class="play">
+          <p id="play-label">Or watch one:</p>
+          <ul aria-labelledby="play-label">
+            <li><button type="button" data-play="oc" aria-label="Play o, c: ©"><kbd>o</kbd><kbd>c</kbd><span>©</span></button></li>
+            <li><button type="button" data-play="---" aria-label="Play hyphen, hyphen, hyphen: em dash"><kbd>-</kbd><kbd>-</kbd><kbd>-</kbd><span>—</span></button></li>
+            <li><button type="button" data-play="&lt;3" aria-label="Play less than, 3: ♥"><kbd>&lt;</kbd><kbd>3</kbd><span>♥&#xFE0E;</span></button></li>
+            <li><button type="button" data-play=":)" aria-label="Play colon, closing parenthesis: 🙂"><kbd>:</kbd><kbd>)</kbd><span>🙂</span></button></li>
+          </ul>
+        </div>
+        <p class="visually-hidden" id="status" role="status"></p>
+        <noscript><p>This demo needs JavaScript. The list of sequences below doesn't.</p></noscript>
+      </div>
+    </section>
+
+    <section class="how wrap" aria-labelledby="how">
+      <h2 id="how">How a Compose key works</h2>
+      <ol>
+        <li>
+          <h3>Tap the Compose key</h3>
+          <p>It's Right Ctrl on Windows and Right Command on a Mac, until you pick another. Held down with other keys, it still does its usual job.</p>
+        </li>
+        <li>
+          <h3>Type what the character looks like</h3>
+          <p>An apostrophe and an e make é. An o and a c make ©. Three hyphens make a long dash. Most you can guess.</p>
+        </li>
+        <li>
+          <h3>Carry on typing</h3>
+          <p>The character lands in the app you're in. If the keys match nothing, the cat looks puzzled and nothing is typed.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sequences wrap" id="sequences" aria-labelledby="sequences-title">
+      <div class="intro">
+        <h2 id="sequences-title">Every built-in sequence</h2>
+        <p>Press one to see the cat type it.</p>
+      </div>
+      <div class="charts">
+        <h3>Acute accents</h3>
+        <ul class="chart">
+          <li><button type="button" data-keys="'a" data-out="á" aria-label="á: apostrophe, a"><span class="glyph">á</span><span class="keys"><kbd>'</kbd><kbd>a</kbd></span></button></li>
+          <li><button type="button" data-keys="'e" data-out="é" aria-label="é: apostrophe, e"><span class="glyph">é</span><span class="keys"><kbd>'</kbd><kbd>e</kbd></span></button></li>
+          <li><button type="button" data-keys="'i" data-out="í" aria-label="í: apostrophe, i"><span class="glyph">í</span><span class="keys"><kbd>'</kbd><kbd>i</kbd></span></button></li>
+          <li><button type="button" data-keys="'o" data-out="ó" aria-label="ó: apostrophe, o"><span class="glyph">ó</span><span class="keys"><kbd>'</kbd><kbd>o</kbd></span></button></li>
+          <li><button type="button" data-keys="'u" data-out="ú" aria-label="ú: apostrophe, u"><span class="glyph">ú</span><span class="keys"><kbd>'</kbd><kbd>u</kbd></span></button></li>
+          <li><button type="button" data-keys="'y" data-out="ý" aria-label="ý: apostrophe, y"><span class="glyph">ý</span><span class="keys"><kbd>'</kbd><kbd>y</kbd></span></button></li>
+          <li><button type="button" data-keys="'A" data-out="Á" aria-label="Á: apostrophe, capital A"><span class="glyph">Á</span><span class="keys"><kbd>'</kbd><kbd>A</kbd></span></button></li>
+          <li><button type="button" data-keys="'E" data-out="É" aria-label="É: apostrophe, capital E"><span class="glyph">É</span><span class="keys"><kbd>'</kbd><kbd>E</kbd></span></button></li>
+          <li><button type="button" data-keys="'I" data-out="Í" aria-label="Í: apostrophe, capital I"><span class="glyph">Í</span><span class="keys"><kbd>'</kbd><kbd>I</kbd></span></button></li>
+          <li><button type="button" data-keys="'O" data-out="Ó" aria-label="Ó: apostrophe, capital O"><span class="glyph">Ó</span><span class="keys"><kbd>'</kbd><kbd>O</kbd></span></button></li>
+          <li><button type="button" data-keys="'U" data-out="Ú" aria-label="Ú: apostrophe, capital U"><span class="glyph">Ú</span><span class="keys"><kbd>'</kbd><kbd>U</kbd></span></button></li>
+        </ul>
+
+        <h3>Grave accents</h3>
+        <ul class="chart">
+          <li><button type="button" data-keys="`a" data-out="à" aria-label="à: backtick, a"><span class="glyph">à</span><span class="keys"><kbd>`</kbd><kbd>a</kbd></span></button></li>
+          <li><button type="button" data-keys="`e" data-out="è" aria-label="è: backtick, e"><span class="glyph">è</span><span class="keys"><kbd>`</kbd><kbd>e</kbd></span></button></li>
+          <li><button type="button" data-keys="`i" data-out="ì" aria-label="ì: backtick, i"><span class="glyph">ì</span><span class="keys"><kbd>`</kbd><kbd>i</kbd></span></button></li>
+          <li><button type="button" data-keys="`o" data-out="ò" aria-label="ò: backtick, o"><span class="glyph">ò</span><span class="keys"><kbd>`</kbd><kbd>o</kbd></span></button></li>
+          <li><button type="button" data-keys="`u" data-out="ù" aria-label="ù: backtick, u"><span class="glyph">ù</span><span class="keys"><kbd>`</kbd><kbd>u</kbd></span></button></li>
+          <li><button type="button" data-keys="`A" data-out="À" aria-label="À: backtick, capital A"><span class="glyph">À</span><span class="keys"><kbd>`</kbd><kbd>A</kbd></span></button></li>
+          <li><button type="button" data-keys="`E" data-out="È" aria-label="È: backtick, capital E"><span class="glyph">È</span><span class="keys"><kbd>`</kbd><kbd>E</kbd></span></button></li>
+          <li><button type="button" data-keys="`U" data-out="Ù" aria-label="Ù: backtick, capital U"><span class="glyph">Ù</span><span class="keys"><kbd>`</kbd><kbd>U</kbd></span></button></li>
+        </ul>
+
+        <h3>Circumflexes</h3>
+        <ul class="chart">
+          <li><button type="button" data-keys="^a" data-out="â" aria-label="â: caret, a"><span class="glyph">â</span><span class="keys"><kbd>^</kbd><kbd>a</kbd></span></button></li>
+          <li><button type="button" data-keys="^e" data-out="ê" aria-label="ê: caret, e"><span class="glyph">ê</span><span class="keys"><kbd>^</kbd><kbd>e</kbd></span></button></li>
+          <li><button type="button" data-keys="^i" data-out="î" aria-label="î: caret, i"><span class="glyph">î</span><span class="keys"><kbd>^</kbd><kbd>i</kbd></span></button></li>
+          <li><button type="button" data-keys="^o" data-out="ô" aria-label="ô: caret, o"><span class="glyph">ô</span><span class="keys"><kbd>^</kbd><kbd>o</kbd></span></button></li>
+          <li><button type="button" data-keys="^u" data-out="û" aria-label="û: caret, u"><span class="glyph">û</span><span class="keys"><kbd>^</kbd><kbd>u</kbd></span></button></li>
+          <li><button type="button" data-keys="^A" data-out="Â" aria-label="Â: caret, capital A"><span class="glyph">Â</span><span class="keys"><kbd>^</kbd><kbd>A</kbd></span></button></li>
+          <li><button type="button" data-keys="^E" data-out="Ê" aria-label="Ê: caret, capital E"><span class="glyph">Ê</span><span class="keys"><kbd>^</kbd><kbd>E</kbd></span></button></li>
+        </ul>
+
+        <h3>Diaereses and umlauts</h3>
+        <ul class="chart">
+          <li><button type="button" data-keys="&quot;a" data-out="ä" aria-label="ä: double quote, a"><span class="glyph">ä</span><span class="keys"><kbd>&quot;</kbd><kbd>a</kbd></span></button></li>
+          <li><button type="button" data-keys="&quot;e" data-out="ë" aria-label="ë: double quote, e"><span class="glyph">ë</span><span class="keys"><kbd>&quot;</kbd><kbd>e</kbd></span></button></li>
+          <li><button type="button" data-keys="&quot;i" data-out="ï" aria-label="ï: double quote, i"><span class="glyph">ï</span><span class="keys"><kbd>&quot;</kbd><kbd>i</kbd></span></button></li>
+          <li><button type="button" data-keys="&quot;o" data-out="ö" aria-label="ö: double quote, o"><span class="glyph">ö</span><span class="keys"><kbd>&quot;</kbd><kbd>o</kbd></span></button></li>
+          <li><button type="button" data-keys="&quot;u" data-out="ü" aria-label="ü: double quote, u"><span class="glyph">ü</span><span class="keys"><kbd>&quot;</kbd><kbd>u</kbd></span></button></li>
+          <li><button type="button" data-keys="&quot;y" data-out="ÿ" aria-label="ÿ: double quote, y"><span class="glyph">ÿ</span><span class="keys"><kbd>&quot;</kbd><kbd>y</kbd></span></button></li>
+          <li><button type="button" data-keys="&quot;A" data-out="Ä" aria-label="Ä: double quote, capital A"><span class="glyph">Ä</span><span class="keys"><kbd>&quot;</kbd><kbd>A</kbd></span></button></li>
+          <li><button type="button" data-keys="&quot;O" data-out="Ö" aria-label="Ö: double quote, capital O"><span class="glyph">Ö</span><span class="keys"><kbd>&quot;</kbd><kbd>O</kbd></span></button></li>
+          <li><button type="button" data-keys="&quot;U" data-out="Ü" aria-label="Ü: double quote, capital U"><span class="glyph">Ü</span><span class="keys"><kbd>&quot;</kbd><kbd>U</kbd></span></button></li>
+        </ul>
+
+        <h3>Tildes, cedillas, rings and ligatures</h3>
+        <ul class="chart">
+          <li><button type="button" data-keys="~n" data-out="ñ" aria-label="ñ: tilde, n"><span class="glyph">ñ</span><span class="keys"><kbd>~</kbd><kbd>n</kbd></span></button></li>
+          <li><button type="button" data-keys="~N" data-out="Ñ" aria-label="Ñ: tilde, capital N"><span class="glyph">Ñ</span><span class="keys"><kbd>~</kbd><kbd>N</kbd></span></button></li>
+          <li><button type="button" data-keys="~a" data-out="ã" aria-label="ã: tilde, a"><span class="glyph">ã</span><span class="keys"><kbd>~</kbd><kbd>a</kbd></span></button></li>
+          <li><button type="button" data-keys="~o" data-out="õ" aria-label="õ: tilde, o"><span class="glyph">õ</span><span class="keys"><kbd>~</kbd><kbd>o</kbd></span></button></li>
+          <li><button type="button" data-keys=",c" data-out="ç" aria-label="ç: comma, c"><span class="glyph">ç</span><span class="keys"><kbd>,</kbd><kbd>c</kbd></span></button></li>
+          <li><button type="button" data-keys=",C" data-out="Ç" aria-label="Ç: comma, capital C"><span class="glyph">Ç</span><span class="keys"><kbd>,</kbd><kbd>C</kbd></span></button></li>
+          <li><button type="button" data-keys="oa" data-out="å" aria-label="å: o, a"><span class="glyph">å</span><span class="keys"><kbd>o</kbd><kbd>a</kbd></span></button></li>
+          <li><button type="button" data-keys="oA" data-out="Å" aria-label="Å: o, capital A"><span class="glyph">Å</span><span class="keys"><kbd>o</kbd><kbd>A</kbd></span></button></li>
+          <li><button type="button" data-keys="/o" data-out="ø" aria-label="ø: slash, o"><span class="glyph">ø</span><span class="keys"><kbd>/</kbd><kbd>o</kbd></span></button></li>
+          <li><button type="button" data-keys="/O" data-out="Ø" aria-label="Ø: slash, capital O"><span class="glyph">Ø</span><span class="keys"><kbd>/</kbd><kbd>O</kbd></span></button></li>
+          <li><button type="button" data-keys="ss" data-out="ß" aria-label="ß: s, s"><span class="glyph">ß</span><span class="keys"><kbd>s</kbd><kbd>s</kbd></span></button></li>
+          <li><button type="button" data-keys="ae" data-out="æ" aria-label="æ: a, e"><span class="glyph">æ</span><span class="keys"><kbd>a</kbd><kbd>e</kbd></span></button></li>
+          <li><button type="button" data-keys="AE" data-out="Æ" aria-label="Æ: capital A, capital E"><span class="glyph">Æ</span><span class="keys"><kbd>A</kbd><kbd>E</kbd></span></button></li>
+          <li><button type="button" data-keys="oe" data-out="œ" aria-label="œ: o, e"><span class="glyph">œ</span><span class="keys"><kbd>o</kbd><kbd>e</kbd></span></button></li>
+          <li><button type="button" data-keys="OE" data-out="Œ" aria-label="Œ: capital O, capital E"><span class="glyph">Œ</span><span class="keys"><kbd>O</kbd><kbd>E</kbd></span></button></li>
+        </ul>
+
+        <h3>Punctuation</h3>
+        <ul class="chart">
+          <li><button type="button" data-keys="&lt;&lt;" data-out="«" aria-label="«: less than, less than"><span class="glyph">«</span><span class="keys"><kbd>&lt;</kbd><kbd>&lt;</kbd></span></button></li>
+          <li><button type="button" data-keys="&gt;&gt;" data-out="»" aria-label="»: greater than, greater than"><span class="glyph">»</span><span class="keys"><kbd>&gt;</kbd><kbd>&gt;</kbd></span></button></li>
+          <li><button type="button" data-keys="!!" data-out="¡" aria-label="¡: exclamation mark, exclamation mark"><span class="glyph">¡</span><span class="keys"><kbd>!</kbd><kbd>!</kbd></span></button></li>
+          <li><button type="button" data-keys="??" data-out="¿" aria-label="¿: question mark, question mark"><span class="glyph">¿</span><span class="keys"><kbd>?</kbd><kbd>?</kbd></span></button></li>
+          <li><button type="button" data-keys="--." data-out="–" aria-label="–: hyphen, hyphen, period"><span class="glyph">–</span><span class="keys"><kbd>-</kbd><kbd>-</kbd><kbd>.</kbd></span></button></li>
+          <li><button type="button" data-keys="---" data-out="—" aria-label="—: hyphen, hyphen, hyphen"><span class="glyph">—</span><span class="keys"><kbd>-</kbd><kbd>-</kbd><kbd>-</kbd></span></button></li>
+          <li><button type="button" data-keys=".." data-out="…" aria-label="…: period, period"><span class="glyph">…</span><span class="keys"><kbd>.</kbd><kbd>.</kbd></span></button></li>
+        </ul>
+
+        <h3>Symbols</h3>
+        <ul class="chart">
+          <li><button type="button" data-keys="oc" data-out="©" aria-label="©: o, c"><span class="glyph">©</span><span class="keys"><kbd>o</kbd><kbd>c</kbd></span></button></li>
+          <li><button type="button" data-keys="or" data-out="®" aria-label="®: o, r"><span class="glyph">®</span><span class="keys"><kbd>o</kbd><kbd>r</kbd></span></button></li>
+          <li><button type="button" data-keys="tm" data-out="™" aria-label="™: t, m"><span class="glyph">™</span><span class="keys"><kbd>t</kbd><kbd>m</kbd></span></button></li>
+          <li><button type="button" data-keys="oo" data-out="°" aria-label="°: o, o"><span class="glyph">°</span><span class="keys"><kbd>o</kbd><kbd>o</kbd></span></button></li>
+          <li><button type="button" data-keys="=e" data-out="€" aria-label="€: equals, e"><span class="glyph">€</span><span class="keys"><kbd>=</kbd><kbd>e</kbd></span></button></li>
+          <li><button type="button" data-keys="L-" data-out="£" aria-label="£: capital L, hyphen"><span class="glyph">£</span><span class="keys"><kbd>L</kbd><kbd>-</kbd></span></button></li>
+          <li><button type="button" data-keys="Y=" data-out="¥" aria-label="¥: capital Y, equals"><span class="glyph">¥</span><span class="keys"><kbd>Y</kbd><kbd>=</kbd></span></button></li>
+          <li><button type="button" data-keys="c/" data-out="¢" aria-label="¢: c, slash"><span class="glyph">¢</span><span class="keys"><kbd>c</kbd><kbd>/</kbd></span></button></li>
+          <li><button type="button" data-keys="+-" data-out="±" aria-label="±: plus, hyphen"><span class="glyph">±</span><span class="keys"><kbd>+</kbd><kbd>-</kbd></span></button></li>
+          <li><button type="button" data-keys="xx" data-out="×" aria-label="×: x, x"><span class="glyph">×</span><span class="keys"><kbd>x</kbd><kbd>x</kbd></span></button></li>
+          <li><button type="button" data-keys="-:" data-out="÷" aria-label="÷: hyphen, colon"><span class="glyph">÷</span><span class="keys"><kbd>-</kbd><kbd>:</kbd></span></button></li>
+          <li><button type="button" data-keys="12" data-out="½" aria-label="½: 1, 2"><span class="glyph">½</span><span class="keys"><kbd>1</kbd><kbd>2</kbd></span></button></li>
+          <li><button type="button" data-keys="14" data-out="¼" aria-label="¼: 1, 4"><span class="glyph">¼</span><span class="keys"><kbd>1</kbd><kbd>4</kbd></span></button></li>
+          <li><button type="button" data-keys="34" data-out="¾" aria-label="¾: 3, 4"><span class="glyph">¾</span><span class="keys"><kbd>3</kbd><kbd>4</kbd></span></button></li>
+          <li><button type="button" data-keys="&lt;=" data-out="≤" aria-label="≤: less than, equals"><span class="glyph">≤</span><span class="keys"><kbd>&lt;</kbd><kbd>=</kbd></span></button></li>
+          <li><button type="button" data-keys="&gt;=" data-out="≥" aria-label="≥: greater than, equals"><span class="glyph">≥</span><span class="keys"><kbd>&gt;</kbd><kbd>=</kbd></span></button></li>
+          <li><button type="button" data-keys="=/" data-out="≠" aria-label="≠: equals, slash"><span class="glyph">≠</span><span class="keys"><kbd>=</kbd><kbd>/</kbd></span></button></li>
+          <li><button type="button" data-keys="-&gt;" data-out="→" aria-label="→: hyphen, greater than"><span class="glyph">→</span><span class="keys"><kbd>-</kbd><kbd>&gt;</kbd></span></button></li>
+          <li><button type="button" data-keys="&lt;-" data-out="←" aria-label="←: less than, hyphen"><span class="glyph">←</span><span class="keys"><kbd>&lt;</kbd><kbd>-</kbd></span></button></li>
+          <li><button type="button" data-keys="&lt;3" data-out="♥" aria-label="♥: less than, 3"><span class="glyph">♥︎</span><span class="keys"><kbd>&lt;</kbd><kbd>3</kbd></span></button></li>
+          <li><button type="button" data-keys=":)" data-out="🙂" aria-label="🙂: colon, closing parenthesis"><span class="glyph">🙂</span><span class="keys"><kbd>:</kbd><kbd>)</kbd></span></button></li>
+        </ul>
+      </div>
+
+      <div class="own">
+        <div>
+          <h2>Missing one? Add it</h2>
+          <p>Write your own sequences in a file named <code>.XCompose</code> in your home folder, then restart ComposeCat. It's the format Linux uses, and yours win over the built-in ones.</p>
+        </div>
+        <pre tabindex="0" role="region" aria-label="Example of an .XCompose file"><code>&lt;Multi_key&gt; &lt;c&gt; &lt;a&gt; &lt;t&gt; : "🐈"
+&lt;Multi_key&gt; &lt;h&gt; &lt;i&gt; : "Hello there,"</code></pre>
+      </div>
+    </section>
+
+    <section class="details wrap" aria-labelledby="details">
+      <h2 id="details">Good to know</h2>
+      <dl>
+        <div>
+          <dt>Pick your key</dt>
+          <dd>Choose it from the icon in the tray or the menu bar: either Ctrl, Alt, Shift, Win, Command or Option key, and on Windows also Caps Lock, Menu, Scroll Lock or Pause. On a Mac, F13 to F19 work too.</dd>
+        </div>
+        <div>
+          <dt>Change your mind</dt>
+          <dd>While composing, Backspace removes the last key and Esc cancels.</dd>
+        </div>
+        <div>
+          <dt>The cat keeps out of the way</dt>
+          <dd>It peeks over the taskbar on Windows, and hangs from the menu bar on a Mac. It never takes the focus, clicks go through it, and it stays hidden in password fields. You can turn it off.</dd>
+        </div>
+        <div>
+          <dt>There when you sign in</dt>
+          <dd>Pick Start with Windows or Open at Login in its menu, and ComposeCat starts with your computer.</dd>
+        </div>
+        <div>
+          <dt>One question a day</dt>
+          <dd>ComposeCat asks GitHub about once a day whether there's a newer version, and you can turn that off. It's all it ever does on the network.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <h2 id="download-title">Download ComposeCat</h2>
+        <p id="release">Every version is on the <a href="https://github.com/AskMeIfImACat/compose-cat-releases/releases">releases page</a>.</p>
+        <div class="systems">
+          <div>
+            <h3>Windows</h3>
+            <ul>
+              <li><a data-rid="win-x64" href="https://github.com/AskMeIfImACat/compose-cat-releases/releases"><b>x64</b> <span>for most PCs</span></a></li>
+              <li><a data-rid="win-arm64" href="https://github.com/AskMeIfImACat/compose-cat-releases/releases"><b>ARM64</b> <span>for PCs with an ARM processor</span></a></li>
+            </ul>
+            <p>Unzip it, then open ComposeCat.exe.</p>
+          </div>
+          <div>
+            <h3>macOS 12 or later</h3>
+            <ul>
+              <li><a data-rid="osx-arm64" href="https://github.com/AskMeIfImACat/compose-cat-releases/releases"><b>Apple silicon</b> <span>for Macs with an M1 or later</span></a></li>
+              <li><a data-rid="osx-x64" href="https://github.com/AskMeIfImACat/compose-cat-releases/releases"><b>Intel</b> <span>for older Macs</span></a></li>
+            </ul>
+            <p>Open it and drag ComposeCat onto Applications. macOS asks you to allow it under Accessibility, so that it can see the keys you compose with. Then open it again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>This page has no cookies and no trackers. It only asks GitHub for the latest release.</p>
+    <p><a href="https://github.com/AskMeIfImACat/compose-cat-releases/releases">All releases on GitHub</a></p>
+  </footer>
+
+  <!-- The cat at the edge of the window, as in the app, when the one above is out of view. -->
+  <div class="stage corner" id="corner" aria-hidden="true">
+    <p class="bubble"></p>
+    <div class="peek"><div class="cat"><span class="cat-listening"></span><span class="cat-happy"></span><span class="cat-puzzled"></span></div></div>
+  </div>
+</body>
+</html>
