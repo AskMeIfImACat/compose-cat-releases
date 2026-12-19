@@ -1,0 +1,412 @@
+/* The colors are the cat's: its nose for the paper, its outline for the ink, its fur for what you press. */
+:root {
+  color-scheme: light dark;
+  --paper: #fff1f2;
+  --wall: #ffc4cc;
+  --ink: #42291a;
+  --ink-soft: #6d4a3b;
+  --fur: #f69e33;
+  --fur-light: #ffd08f;
+  --deck: #ffdfe3;
+  --cap: #fffaf8;
+  --line: #4b3220;
+  --on-fur: #35200f;
+  --sticker: #fffaf8;
+  --display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --stroke: 3px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #2a161d;
+    --wall: #5b2f3d;
+    --ink: #ffe6e4;
+    --ink-soft: #e3b7b8;
+    --fur-light: #8a5526;
+    --deck: #3d2029;
+    --cap: #573340;
+    --line: #c9979a;
+    --sticker: #ffe6e4;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--body);
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, pre { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+h1, h2, h3, dt, .brand, .button, .compose {
+  font-family: var(--display);
+  font-weight: 700;
+  font-synthesis: none;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); letter-spacing: -0.01em; }
+h3, dt { font-size: 1.25rem; line-height: 1.25; }
+
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 0.1em; }
+a:hover { text-decoration-thickness: 0.18em; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+main:focus { outline: none; }
+
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border: 1.5px solid currentColor;
+  border-bottom-width: 3px;
+  border-radius: 0.35em;
+  background: var(--cap);
+  font: 600 0.9em/1.5 var(--body);
+  text-align: center;
+}
+
+.nowrap { white-space: nowrap; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--cap);
+  transform: translateY(-110%);
+}
+.skip:focus { transform: none; }
+
+/* Header */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 1rem;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; text-decoration: none; }
+.top nav { display: flex; gap: 1.5rem; }
+.top nav a { padding-block: 0.6rem; }
+
+/* Hero: the cat peeks over the keyboard */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  position: relative;
+  padding-top: clamp(1rem, 3vw, 2.5rem);
+}
+/* The wall behind the cat, down to the middle of the keyboard. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8rem calc(50% - 50vw) 10rem;
+  background: var(--wall);
+}
+.pitch { padding-bottom: 2.5rem; }
+.lede { max-width: 34rem; margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; }
+.pitch .button { margin-top: 1.75rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.9rem 1.5rem;
+  border: var(--stroke) solid var(--line);
+  border-bottom-width: 7px;
+  border-radius: 0.9rem;
+  background: var(--fur);
+  color: var(--on-fur);
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+.button:hover { background: #ffb04f; }
+.button:active { border-bottom-width: var(--stroke); margin-bottom: 4px; transform: translateY(4px); }
+
+.stage {
+  --cat-width: clamp(8rem, 20vw, 15.5rem);
+  position: relative;
+  align-self: end;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-right: clamp(0rem, 2vw, 1.75rem);
+  pointer-events: none;
+}
+
+/* Cuts the cat off at the edge it peeks over, with room around it for its outline. */
+.peek { flex: none; overflow: hidden; padding: 6px 6px 0; margin-right: -6px; }
+
+.cat {
+  position: relative;
+  width: var(--cat-width);
+  aspect-ratio: var(--cat-ratio);
+  filter:
+    drop-shadow(2px 0 0 var(--sticker)) drop-shadow(-2px 0 0 var(--sticker))
+    drop-shadow(0 2px 0 var(--sticker)) drop-shadow(0 -2px 0 var(--sticker));
+  transform: translateY(calc((1 - var(--cat-waiting)) * 100%));
+  transition: transform 180ms ease-in;
+}
+.cat span {
+  position: absolute;
+  inset: 0;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+.stage:not([data-mood]) .cat-listening,
+[data-mood="listening"] .cat-listening,
+[data-mood="happy"] .cat-happy,
+[data-mood="puzzled"] .cat-puzzled { opacity: 1; }
+
+.stage.out .cat { transform: none; transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+
+.bubble {
+  position: relative;
+  flex: none;
+  width: max-content;
+  max-width: min(16rem, 44vw);
+  margin-right: 0.9rem;
+  /* Its middle is level with the mouth. */
+  margin-bottom: calc(var(--cat-width) / (var(--cat-ratio)) * (1 - var(--cat-mouth-y)));
+  padding: 0.5rem 1rem;
+  border: var(--stroke) solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--cap);
+  font-size: clamp(1.05rem, 0.8rem + 1vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  transform: translateY(50%) scale(0.6);
+  transform-origin: right center;
+  opacity: 0;
+  transition: transform 120ms ease-in, opacity 120ms ease-in;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -0.6rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: -0.475rem;
+  border: solid var(--line);
+  border-width: var(--stroke) var(--stroke) 0 0;
+  border-top-right-radius: 0.2rem;
+  background: var(--cap);
+  transform: rotate(45deg);
+}
+.stage.out .bubble { opacity: 1; transform: translateY(50%); transition-timing-function: ease-out; }
+
+/* The keyboard */
+
+.deck {
+  grid-column: 1 / -1;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: var(--stroke) solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--deck);
+}
+.deck-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; }
+.deck-top h2 { font-size: 1.5rem; }
+.with-keyboard { display: none; }
+@media (any-pointer: fine) { .with-keyboard { display: inline; } }
+
+#text {
+  display: block;
+  width: 100%;
+  margin-block: 0.9rem 1.1rem;
+  padding: 0.5rem 1rem;
+  border: var(--stroke) solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--cap);
+  color: inherit;
+  caret-color: var(--fur);
+  font: 500 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.4 var(--body);
+}
+
+.keys-grid { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 0.45rem; }
+.key {
+  min-height: 3.25rem;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-bottom-width: 6px;
+  border-radius: 0.6rem;
+  background: var(--cap);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.key:hover { background: var(--fur-light); }
+.key:active, .key.pressed { border-bottom-width: 2px; border-top-width: 6px; }
+.key.next { background: var(--fur-light); }
+.compose { grid-column: span 4; background: var(--fur); color: var(--on-fur); }
+.compose:hover { background: #ffb04f; }
+.compose[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-bottom-width: 2px; border-top-width: 6px; }
+
+.play { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.1rem; }
+.play ul { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+.play button {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+}
+.play button:hover, .chart button:hover { background: var(--fur-light); }
+.play button span { margin-left: 0.3rem; font-size: 1.35rem; font-weight: 600; line-height: 1; }
+
+/* How it works */
+
+.how { padding-top: clamp(4rem, 9vw, 7rem); }
+.how ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 2rem; counter-reset: step; }
+.how li { counter-increment: step; }
+.how h3::before { content: counter(step) ". "; }
+.how li p { margin-top: 0.6rem; }
+
+/* Sequences */
+
+.sequences { padding-top: clamp(4rem, 9vw, 7rem); }
+.intro p { margin-top: 0.75rem; }
+.charts h3 { margin-top: 2.25rem; }
+.chart { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); gap: 0.25rem; margin: 0.5rem -0.5rem 0; }
+.chart button {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 0.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+}
+.glyph { font-size: 2.25rem; line-height: 1.1; }
+.keys { display: flex; gap: 0.2rem; font-size: 0.9rem; color: var(--ink-soft); }
+
+.own {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+.own h2 { font-size: 1.75rem; }
+.own p { margin-top: 0.75rem; }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 0.95em; }
+pre {
+  overflow-x: auto;
+  padding: 1.25rem 1.5rem;
+  border: var(--stroke) solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--cap);
+  line-height: 1.8;
+}
+
+/* Good to know */
+
+.details { padding-block: clamp(4rem, 9vw, 7rem); }
+.details dl { columns: 2; column-gap: clamp(2rem, 6vw, 5rem); margin-top: 2rem; }
+.details dl > div { break-inside: avoid; padding-bottom: 2rem; }
+.details dd { max-width: 36rem; margin-top: 0.4rem; }
+
+/* Download */
+
+.download { padding-block: clamp(3rem, 7vw, 5rem); background: var(--wall); }
+#release { margin-top: 0.75rem; }
+.systems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 5vw, 4rem); margin-top: 2rem; }
+.systems ul { display: grid; gap: 0.75rem; margin-block: 0.9rem 1rem; }
+.systems li a {
+  display: block;
+  padding: 0.8rem 1.1rem;
+  border: var(--stroke) solid var(--line);
+  border-bottom-width: 7px;
+  border-radius: 0.9rem;
+  background: var(--cap);
+  text-decoration: none;
+}
+.systems li a:hover { background: var(--fur-light); }
+.systems li a.yours { background: var(--fur); color: var(--on-fur); }
+.systems li b { margin-right: 0.35rem; font-size: 1.15rem; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 2rem; }
+
+/* The cat at the edge of the window */
+
+.corner {
+  --cat-width: 8rem;
+  position: fixed;
+  z-index: 5;
+  right: 0.75rem;
+  bottom: 0;
+  left: 0.75rem;
+  padding: 0;
+  visibility: hidden;
+  transition: visibility 0s 180ms;
+}
+.corner .cat { transform: translateY(102%); }
+.corner .bubble { font-size: 1.15rem; }
+.corner.out { visibility: visible; transition-delay: 0s; }
+
+@media (max-width: 62rem) {
+  .keys-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .compose { grid-column: 1 / -1; }
+}
+
+@media (max-width: 44rem) {
+  .brand { gap: 0.4rem; font-size: 1.15rem; }
+  .brand img { width: 30px; height: 30px; }
+  .top nav { gap: 1rem; font-size: 1rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .pitch { padding-bottom: 1.5rem; }
+  .stage { justify-self: stretch; }
+  .corner { --cat-width: 7rem; }
+  .keys-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .how ol, .own, .systems { grid-template-columns: minmax(0, 1fr); }
+  .details dl { columns: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+@media (forced-colors: active) {
+  .key.next, .compose[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
